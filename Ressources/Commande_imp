@@ -21,3 +21,6 @@ setup pour les documents :
 sudo docker compose up -d db // démarre PostgreSQL si aucun conteneur ne l'exécute déjà
 npx prisma migrate deploy // applique les migrations
 npm run dev // démarre l'application ; les PDF sont enregistrés dans .local-storage/documents. à modifier lors du déploiement.
+
+Scripts Python:
+python scripts/corresp/import_correspondants.py --user-email utilisateur@example.com --apply
