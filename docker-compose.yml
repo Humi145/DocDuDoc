@@ -1,8 +1,7 @@
-env_file: .env
-
 services:
   db:
     image: postgres:17
+    env_file: .env
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: postgres
