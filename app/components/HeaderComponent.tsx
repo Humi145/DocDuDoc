@@ -40,6 +40,38 @@ export default async function HeaderComponent() {
               <li>
                 <SignOutButton />
               </li>
+              <li>
+                <Link
+                  href="/documents"
+                  className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
+                >
+                  Documents
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/correspondants"
+                  className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
+                >
+                  Correspondants
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pathologies"
+                  className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
+                >
+                  Pathologies
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#"
+                  className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
+                >
+                  Modèles de documents
+                </Link>
+              </li>
               </>
             ) : (
               <>
@@ -61,38 +93,6 @@ export default async function HeaderComponent() {
                 </li>
               </>
             )}
-            <li>
-              <Link
-                href="/documents"
-                className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
-              >
-                Documents
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/correspondants"
-                className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
-              >
-                Correspondants
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/pathologies"
-                className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
-              >
-                Pathologies
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="#"
-                className="inline-flex text-(--text) items-center rounded-md border-2 border-(--primary) bg-(--background) px-6 py-3 text-base shadow-sm transition-colors hover:bg-(--primary) hover:text-white"
-              >
-                Modèles de documents
-              </Link>
-            </li>
           </ul>
         </nav>
       </div>
