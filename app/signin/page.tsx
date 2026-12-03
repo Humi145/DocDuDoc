@@ -32,7 +32,7 @@ export default function SigninPage() {
         return;
       }
 
-      router.push("/");
+      router.replace("/accueil");
       router.refresh();
     } catch (caughtError) {
       setError(
