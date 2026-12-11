@@ -11,8 +11,8 @@ export default async function HeaderComponent() {
     <header>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between py-4">
         <div className="flex items-center gap-3">
-          <Link href="/">
-            <Image
+          <Link href="/accueil">
+            <Image  
               src="/iconic.png"
               alt="Ginko Logo"
               width={60}

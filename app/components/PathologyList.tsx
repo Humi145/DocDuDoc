@@ -48,11 +48,19 @@ function getErrorMessage(payload: unknown, fallback: string): string {
     : fallback;
 }
 
+function normalizeSearch(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("fr");
+}
+
 export default function PathologyList({ initialState }: { initialState: ViewState }) {
   const [state, setState] = useState(initialState);
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [patientDrafts, setPatientDrafts] = useState<Record<string, string>>({});
+  const [searchQuery, setSearchQuery] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [busyPathologyId, setBusyPathologyId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -71,6 +79,12 @@ export default function PathologyList({ initialState }: { initialState: ViewStat
 
   const editingPathology =
     state.pathologies.find(({ id }) => id === editingId) ?? null;
+  const normalizedSearchQuery = normalizeSearch(searchQuery.trim());
+  const filteredPathologies = state.pathologies.filter((pathology) =>
+    normalizeSearch(`${pathology.name} ${pathology.speciality ?? ""}`).includes(
+      normalizedSearchQuery,
+    ),
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -316,8 +330,23 @@ export default function PathologyList({ initialState }: { initialState: ViewStat
         </form>
       )}
 
+      <div className="mt-6">
+        <label htmlFor="pathology-search" className="mb-1 block text-sm font-medium">
+          Rechercher une pathologie
+        </label>
+        <input
+          id="pathology-search"
+          type="search"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Nom ou spécialité"
+          autoComplete="off"
+          className={inputClass}
+        />
+      </div>
+
       <ul className="mt-6 flex flex-col gap-4">
-        {state.pathologies.map((pathology) => (
+        {filteredPathologies.map((pathology) => (
           <li key={pathology.id} className="rounded-xl border-2 border-(--primary) bg-(--background) p-5 text-(--text) shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -374,6 +403,11 @@ export default function PathologyList({ initialState }: { initialState: ViewStat
         ))}
         {state.pathologies.length === 0 && (
           <li className="text-(--foreground)/70">Vous n’avez pas encore de pathologie.</li>
+        )}
+        {state.pathologies.length > 0 && filteredPathologies.length === 0 && (
+          <li role="status" className="text-(--foreground)/70">
+            Aucune pathologie ne correspond à votre recherche.
+          </li>
         )}
       </ul>
     </div>
