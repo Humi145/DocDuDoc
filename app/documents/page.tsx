@@ -12,7 +12,12 @@ async function DocumentsContent() {
   const documents = await prisma.document.findMany({
     where: { userId: user.id },
     orderBy: { createdAt: "desc" },
-    select: { id: true, name: true, size: true, createdAt: true },
+    select: { id: true, name: true, size: true, createdAt: true, folderId: true },
+  });
+  const folders = await prisma.documentFolder.findMany({
+    where: { userId: user.id },
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, parentId: true },
   });
 
   return (
@@ -23,6 +28,7 @@ async function DocumentsContent() {
           ...document,
           createdAt: document.createdAt.toISOString(),
         })),
+        folders,
       }}
     />
   );
@@ -42,7 +48,7 @@ export default function DocumentsPage() {
           Documents
         </h1>
         <p className="mt-4 max-w-2xl text-center text-lg">
-          Ajoutez vos fichiers PDF, consultez-les et supprimez-les depuis votre espace.
+          Ajoutez vos fichiers PDF, classez-les dans des dossiers et consultez-les depuis votre espace.
         </p>
         <Suspense
           fallback={
