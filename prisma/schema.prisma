@@ -31,6 +31,7 @@ model User {
   correspondants Correspondant[]
   pathologies   Pathology[]
   documents     Document[]
+  documentFolders DocumentFolder[]
 
   @@map("user")
 }
@@ -138,7 +139,27 @@ model Document {
 
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId String?
+  folder   DocumentFolder? @relation(fields: [folderId], references: [id], onDelete: Restrict)
 
-  @@index([userId, createdAt])
+  @@index([userId, folderId, createdAt])
   @@map("documents")
+}
+
+model DocumentFolder {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name      String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   DocumentFolder?  @relation("DocumentFolderTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children DocumentFolder[] @relation("DocumentFolderTree")
+  documents Document[]
+
+  @@index([userId, parentId, name])
+  @@map("document_folders")
 }
